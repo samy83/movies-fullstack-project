@@ -1,0 +1,63 @@
+<div class="page-wrapper">
+
+  <div class="content-container">
+
+    <button mat-raised-button (click)="goBack()" class="back-button">
+      ← Back to List
+    </button>
+
+    <div *ngIf="loading()" class="loading-container">
+      <mat-spinner></mat-spinner>
+      <p>Loading movie details...</p>
+    </div>
+
+    <div *ngIf="error()" class="error-container">
+      <mat-card>
+        <mat-card-content>
+          <h2>Movie not found</h2>
+          <p>The movie you're looking for doesn't exist.</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <mat-card *ngIf="!loading() && !error() && movie()" class="details-card">
+      <mat-card-content>
+        <div class="movie-details">
+          <div class="poster-container">
+            <div class="image-wrapper">
+              <mat-spinner *ngIf="imageLoading()" diameter="50" class="image-spinner"></mat-spinner>
+              <img 
+                [src]="movie()?.imageUrl" 
+                [alt]="movie()?.title" 
+                class="movie-poster"
+                [class.loading]="imageLoading()"
+                (error)="onImageError($event)"
+                (load)="onImageLoad()" />
+            </div>
+          </div>
+          
+          <div class="movie-info">
+            <h1>{{ movie()?.title }}</h1>
+            
+            <div class="info-row">
+              <strong>Year:</strong>
+              <span>{{ movie()?.year }}</span>
+            </div>
+            
+            <div class="info-row">
+              <strong>Type:</strong>
+              <span>{{ movie()?.type }}</span>
+            </div>
+            
+            <div class="info-row">
+              <strong>IMDb ID:</strong>
+              <span>{{ movie()?.imdbID }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+
+</div>
